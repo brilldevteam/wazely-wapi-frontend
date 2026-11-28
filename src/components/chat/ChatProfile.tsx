@@ -3,16 +3,13 @@
 
 import { Button } from "@/src/elements/ui/button";
 import { Skeleton } from "@/src/elements/ui/skeleton";
-import { useGetAgentDataQuery } from "@/src/redux/api/agentApi";
 import {
   useAddChatNoteMutation,
   useAddChatTagMutation,
-  useAssignAgentMutation,
   useClearChatMutation,
   useDeleteChatNoteMutation,
   useDeleteChatTagMutation,
   useGetContactProfileQuery,
-  useUnassignAgentMutation,
   useAssignChatbotMutation,
   useUnassignChatbotMutation,
 } from "@/src/redux/api/chatApi";
@@ -38,7 +35,7 @@ import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { toast } from "sonner";
 import TagModal from "../tags/TagModal";
-import ProfileAssignAgent from "./profile/ProfileAssignAgent";
+import ProfileTransferConversation from "./profile/ProfileTransferConversation";
 import ProfileAssignAICallAgent from "./profile/ProfileAssignAICallAgent";
 import ProfileAssignChatbot from "./profile/ProfileAssignChatbot";
 import ProfileChatNote from "./profile/ProfileChatNote";
@@ -80,12 +77,10 @@ const ChatProfile = () => {
     },
     { skip: !contactId },
   );
-  const { data: agentsData } = useGetAgentDataQuery({ status: "active" });
   const { data: aiAgentsData } = useGetCallAgentsQuery(
     { limit: 100 },
     { skip: !isFeatureEnabled("whatsapp_calling") || !isWhatsApp },
   );
-  const agents = agentsData?.data?.agents || [];
   const aiAgents = aiAgentsData?.data || [];
   const { data: chatbotsResult } = useGetChatbotsQuery(
     { waba_id: selectedPhoneNumberId as string },
@@ -94,13 +89,8 @@ const ChatProfile = () => {
   const chatbots = chatbotsResult?.data || [];
   const { user } = useAppSelector((state) => state.auth);
   const isAgent = user?.role === "agent";
-
   const [addChatNote, { isLoading: isAddingNote }] = useAddChatNoteMutation();
   const [deleteChatNote] = useDeleteChatNoteMutation();
-  const [assignAgent, { isLoading: isAssigningAgent }] =
-    useAssignAgentMutation();
-  const [unassignAgent, { isLoading: isUnassigningAgent }] =
-    useUnassignAgentMutation();
   const [deleteContact] = useDeleteContactMutation();
   const [createTag, { isLoading: isCreatingTag }] = useCreateTagMutation();
   const [addChatTag, { isLoading: isAddingChatTag }] = useAddChatTagMutation();
@@ -151,32 +141,6 @@ const ChatProfile = () => {
       toast.success("Note deleted successfully");
     } catch {
       toast.error("Failed to delete note");
-    }
-  };
-
-  const handleAssignAgent = async (agentId: string) => {
-    try {
-      await assignAgent({
-        contact_id: contactId as string,
-        agent_id: agentId,
-        whatsapp_phone_number_id: selectedPhoneNumberId as string,
-      }).unwrap();
-      toast.success("Agent assigned successfully");
-    } catch {
-      toast.error("Failed to assign agent");
-    }
-  };
-
-  const handleUnassignAgent = async () => {
-    try {
-      await unassignAgent({
-        contact_id: contactId as string,
-        whatsapp_phone_number_id: selectedPhoneNumberId as string,
-      }).unwrap();
-      await refetchProfile();
-      toast.success("Agent unassigned successfully");
-    } catch {
-      toast.error("Failed to unassign agent");
     }
   };
 
@@ -382,25 +346,13 @@ const ChatProfile = () => {
           />
 
           <PlanFeature feature="staff">
-            {!isAgent && (
-              <ProfileAssignAgent
-                agents={
-                  agents?.map((a: any) => ({
-                    id: a?._id,
-                    name: a?.name,
-                    email: a?.email,
-                  })) || []
-                }
-                selectedAgentId={
-                  profileData?.assigned_agent?._id ||
-                  profileData?.contact?.assigned_agent
-                }
-                onAssign={handleAssignAgent}
-                onUnassign={handleUnassignAgent}
-                isLoading={isAssigningAgent}
-                isUnassigning={isUnassigningAgent}
-              />
-            )}
+            <ProfileTransferConversation
+              contactId={contactId as string}
+              phoneNumberId={selectedPhoneNumberId as string}
+              currentAgentId={profileData?.assigned_agent?._id || profileData?.contact?.assigned_agent}
+              currentAgentName={profileData?.assigned_agent?.name}
+              onTransferred={() => { void refetchProfile(); }}
+            />
           </PlanFeature>
 
           {selectedWorkspace?.waba_type !== "baileys" &&

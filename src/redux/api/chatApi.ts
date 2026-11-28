@@ -384,6 +384,23 @@ export const chatApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: (result, error, { contact_id }) => [{ type: "Chats", id: contact_id }],
     }),
+    getConversationTransferOptions: builder.query<{
+      success: boolean;
+      data: {
+        teams: Array<{ _id: string; name: string; description?: string }>;
+        agents: Array<{ _id: string; name: string; email?: string; phone?: string; team_id?: { _id: string; name: string } | null; availability_status?: "available" | "away"; is_online: boolean; is_on_shift: boolean }>;
+      };
+    }, void>({
+      query: () => ({ url: "/whatsapp/transfer-options", method: "GET" }),
+      providesTags: ["Chats"],
+    }),
+    transferConversation: builder.mutation<
+      { success: boolean; message: string; data: { status: "assigned" | "queued" } },
+      { contact_id: string; whatsapp_phone_number_id: string; destination_type: "agent" | "team"; agent_id?: string; team_id?: string; note?: string }
+    >({
+      query: (body) => ({ url: "/whatsapp/transfer-chat", method: "POST", body }),
+      invalidatesTags: ["Chats", "Messages"],
+    }),
     unassignAgent: builder.mutation<void, { contact_id: string; whatsapp_phone_number_id: string }>({
       query: (body) => ({
         url: "/whatsapp/unassign-chat",
@@ -643,6 +660,8 @@ export const {
   useSendMessageMutation, 
   useGetContactProfileQuery, 
   useAssignAgentMutation, 
+  useGetConversationTransferOptionsQuery,
+  useTransferConversationMutation,
   useUnassignAgentMutation, 
   useAssignChatbotMutation,
   useUnassignChatbotMutation, 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Conversation transfers - 2026-11-28
+
+- Add a conversation transfer dialog for owners and permitted agents with separate searchable Agent and Department destinations.
+- Show agent availability and department membership before transfer, support an optional handover note, and explain when department routing will use working shifts and availability.
+- Improve conversation transfers on narrow mobile screens and show whether the conversation was assigned immediately or placed in the department queue.
+
 ## Out-of-hours reply scheduling - 2026-11-28
 
 - Add a searchable business timezone setting to Working Hours so closed-hours replies use the schedule customers expect regardless of the server location.
