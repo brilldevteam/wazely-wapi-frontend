@@ -11,7 +11,7 @@ import {
 import { getInitials } from "@/src/utils";
 import { maskSensitiveData } from "@/src/utils/masking";
 import { formatDistanceToNowStrict } from "date-fns";
-import { CircleCheck, Pin } from "lucide-react";
+import { CircleCheck, Pin, UserRound } from "lucide-react";
 import Image from "next/image";
 import React from "react";
 import ChatListItemDropdown from "./ChatListItemDropdown";
@@ -195,7 +195,7 @@ const ChatSidebarItem: React.FC<ChatSidebarItemProps> = ({
                   Resolved
                 </Badge>
               )}
-              {!isAgent && chat.assignment_waiting_since && (
+              {chat.assignment_waiting_since && (
                 <Badge
                   title={`Waiting for an agent since ${new Date(chat.assignment_waiting_since).toLocaleString()}`}
                   className="h-4 px-1.5 text-[8px] bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20 font-bold uppercase tracking-tighter shrink-0"
@@ -249,6 +249,22 @@ const ChatSidebarItem: React.FC<ChatSidebarItemProps> = ({
             >
               {getMessagePreview()}
             </p>
+            {chat.assignment && (
+              <Badge
+                variant="outline"
+                title={chat.assignment.team?.name || undefined}
+                className="max-w-28 h-5 px-1.5 text-[9px] font-semibold shrink-0 border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+              >
+                <UserRound size={10} className="me-1 shrink-0" />
+                <span className="truncate">
+                  {chat.assignment.status === "waiting"
+                    ? "Waiting"
+                    : chat.assignment.is_mine
+                      ? "You"
+                      : chat.assignment.agent?.name || "Unassigned"}
+                </span>
+              </Badge>
+            )}
             {lastMessage.unreadCount && lastMessage.unreadCount !== "0" && (
               <span
                 className="flex items-center justify-center min-w-5 h-5 px-1.5 text-[10px] font-bold text-white rounded-full shrink-0"

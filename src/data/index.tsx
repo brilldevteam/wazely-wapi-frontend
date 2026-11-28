@@ -12,6 +12,7 @@ export const CHATFILTER = [
   { id: "all", label: "All" },
   { id: "unread", label: "Unread" },
   { id: "active", label: "Active" },
+  { id: "mine", label: "Mine" },
   { id: "assigned", label: "Assigned" },
   { id: "unassigned", label: "Unassigned" },
 ];

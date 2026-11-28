@@ -126,7 +126,7 @@ const ChatSidebar = () => {
 
   const filteredChatFilter = useMemo(() => {
     return CHATFILTER.filter((tab) => {
-      if (tab.id === "assigned" || tab.id === "unassigned") {
+      if (tab.id === "mine" || tab.id === "assigned" || tab.id === "unassigned") {
         return isFeatureEnabled("staff");
       }
       return true;
@@ -136,7 +136,7 @@ const ChatSidebar = () => {
   useEffect(() => {
     if (
       !isFeatureEnabled("staff") &&
-      (activeTab === "assigned" || activeTab === "unassigned")
+      (activeTab === "mine" || activeTab === "assigned" || activeTab === "unassigned")
     ) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveTab("all");
@@ -328,7 +328,7 @@ const ChatSidebar = () => {
       end_date: filters.endDate,
       tags: filters.tagLabel,
       has_notes: filters.hasNotes,
-      agent_id: filters.agentId,
+      agent_id: activeTab === "mine" ? user?.id : filters.agentId,
       last_message_read: activeTab === "unread" ? false : undefined,
       is_assigned:
         activeTab === "assigned"

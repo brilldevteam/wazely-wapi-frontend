@@ -123,6 +123,10 @@ export interface DateGroupedMessages {
 export interface GetMessagesResponse {
   success: boolean;
   messages: DateGroupedMessages[];
+  conversation_access?: {
+    can_reply: boolean;
+    is_assigned_to_me: boolean;
+  };
   pagination?: {
     total: number;
     page: number;
@@ -195,6 +199,12 @@ export interface RecentChatResponseItem {
   is_snoozed?: boolean;
   /** Set while the chat waits in the auto-assignment queue for an agent. */
   assignment_waiting_since?: string | null;
+  assignment?: {
+    status: "assigned" | "unassigned" | "waiting";
+    agent: { id: string; name: string } | null;
+    team: { id: string; name: string } | null;
+    is_mine: boolean;
+  };
 }
 
 export interface RecentChatData {

@@ -757,7 +757,13 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
         </div>
       )}
 
-      {selectedChat?.contact?.chat_status === "resolved" ? (
+      {user?.role === "agent" && !selectedChat?.assignment?.is_mine ? (
+        <div className="border-t border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm text-amber-800 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
+          {selectedChat?.assignment?.agent
+            ? `Read-only: this conversation is assigned to ${selectedChat.assignment.agent.name}.`
+            : "Read-only: this conversation must be assigned to you before you can reply."}
+        </div>
+      ) : selectedChat?.contact?.chat_status === "resolved" ? (
         <ResolvedChatBanner contactId={currentContactId!} phoneNumberId={currentPhoneNumberId!} />
       ) : (!isWindowExpired || isBaileys) && (lastInboundTime || isBaileys) ? (
         <div className="relative border-t border-gray-200 dark:border-(--card-border-color) rounded-b-lg overflow-hidden" style={isCustom ? { backgroundColor: "color-mix(in srgb, var(--chat-theme-color), transparent 97%)" } : {}}>

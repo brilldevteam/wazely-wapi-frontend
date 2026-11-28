@@ -1,5 +1,12 @@
 # Changelog
 
+## Shared conversation visibility - 2026-11-28
+
+- Change the conversation inbox so agents can see the full team workload with clear You, agent, department, Waiting and Unassigned ownership labels.
+- Add a Mine filter so agents can quickly return to the conversations assigned to them while retaining All, Assigned and Unassigned team views.
+- Add a clear read-only state that prevents agents from replying to conversations owned by another agent or not yet assigned to them.
+- Improve assignment and waiting labels on narrow mobile screens so responsibility remains visible while agents scan the inbox.
+
 ## Agent message translation - 2026-11-28
 
 - Add a dedicated Translate before sending action for customer service agents in the conversation composer.
