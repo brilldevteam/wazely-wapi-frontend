@@ -16,8 +16,8 @@ import { LanguageSelector } from "../../chat/messages/LanguageSelector";
 import { TRANSFORM_FEATURES } from "@/src/data/AiTextTransData";
 import { Label } from "@/src/elements/ui/label";
 
-const AiTextTransformModal: React.FC<AiTextTransformModalProps> = ({ isOpen, onClose, message, onSuccess }) => {
-  const [selectedFeature, setSelectedFeature] = useState<AiTransformFeature>("improve");
+const AiTextTransformModal: React.FC<AiTextTransformModalProps> = ({ isOpen, onClose, message, onSuccess, initialFeature = "improve" }) => {
+  const [selectedFeature, setSelectedFeature] = useState<AiTransformFeature>(initialFeature);
   const [selectedLanguage, setSelectedLanguage] = useState(LANGUAGES[0]);
   const [isLanguagePopoverOpen, setIsLanguagePopoverOpen] = useState(false);
   const [transformedResult, setTransformedResult] = useState<string | null>(null);
@@ -29,7 +29,7 @@ const AiTextTransformModal: React.FC<AiTextTransformModalProps> = ({ isOpen, onC
       const response = await transformMessage({
         message,
         feature: selectedFeature,
-        language: selectedLanguage.name,
+        language: selectedLanguage.code,
       }).unwrap();
 
       if (response.success && response.data?.transformed) {
@@ -61,8 +61,8 @@ const AiTextTransformModal: React.FC<AiTextTransformModalProps> = ({ isOpen, onC
           <DialogHeader className="mb-8 relative">
             <div className="flex items-center gap-5">
               <div className="text-left">
-                <DialogTitle className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">AI Text Transform</DialogTitle>
-                <DialogDescription className="text-slate-500 dark:text-gray-500 mt-1 text-sm">Choose how to enhance your message</DialogDescription>
+                <DialogTitle className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">{initialFeature === "translate" ? "Translate before sending" : "AI Text Transform"}</DialogTitle>
+                <DialogDescription className="text-slate-500 dark:text-gray-500 mt-1 text-sm">{initialFeature === "translate" ? "Review the translation before placing it in the message composer" : "Choose how to enhance your message"}</DialogDescription>
               </div>
             </div>
             <Button onClick={handleClose} className="absolute right-0 bg-gray-100 hover:bg-slate-200 dark:hover:bg-(--table-hover) dark:bg-transparent top-0 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
@@ -121,7 +121,7 @@ const AiTextTransformModal: React.FC<AiTextTransformModalProps> = ({ isOpen, onC
               {transformedResult && (
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
                   <Label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest flex items-center justify-between">
-                    <span>Transformed Result</span>
+                    <span>{selectedFeature === "translate" ? `Translation · ${selectedLanguage.name}` : "Transformed Result"}</span>
                     <Button onClick={() => setTransformedResult(null)} className="text-white flex items-center gap-1">
                       <RefreshCcw size={12} />
                       <span>Start Over</span>
@@ -149,7 +149,7 @@ const AiTextTransformModal: React.FC<AiTextTransformModalProps> = ({ isOpen, onC
             ) : (
               <div className="flex items-center gap-2">
                 {transformedResult ? <CheckCircle2 size={24} /> : <Sparkles size={24} className="group-hover:animate-pulse" />}
-                <span>{transformedResult ? "Use This Message" : "Transform Now"}</span>
+                <span>{transformedResult ? "Use This Message" : selectedFeature === "translate" ? "Translate Now" : "Transform Now"}</span>
               </div>
             )}
 

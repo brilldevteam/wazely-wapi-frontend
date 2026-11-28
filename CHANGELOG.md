@@ -1,5 +1,12 @@
 # Changelog
 
+## Agent message translation - 2026-11-28
+
+- Add a dedicated Translate before sending action for customer service agents in the conversation composer.
+- Add an original-and-translated message review step so translations are never sent until the agent approves them and presses Send.
+- Improve translation language selection, retry behaviour and draft preservation when translation fails or is cancelled.
+- Fix incoming-message and composer translation requests to use supported language codes consistently.
+
 ## Conversation transfers - 2026-11-28
 
 - Add a conversation transfer dialog for owners and permitted agents with separate searchable Agent and Department destinations.

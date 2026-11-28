@@ -14,7 +14,7 @@ import { ChatAreaProps, SendMessagePayload, SuggestReplyMessage } from "@/src/ty
 import { getInitials } from "@/src/utils";
 import { getResolvedImageUrl } from "@/src/utils/image";
 import { maskSensitiveData } from "@/src/utils/masking";
-import { BotMessageSquare, ChevronLeft, FileText, Filter, Image as ImageIcon, LayoutTemplate, Loader2, MessageSquareQuote, Mic, MoreVertical, Search, Send, Sparkles, Video, X } from "lucide-react";
+import { BotMessageSquare, ChevronLeft, FileText, Filter, Image as ImageIcon, Languages, LayoutTemplate, Loader2, MessageSquareQuote, Mic, MoreVertical, Search, Send, Sparkles, Video, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -78,6 +78,7 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
   const scrollListRef = useRef<{ scrollToTop: () => void; scrollToBottom: () => void }>(null);
   const [isSuggestReplyModalOpen, setIsSuggestReplyModalOpen] = useState(false);
   const [isAiTransformModalOpen, setIsAiTransformModalOpen] = useState(false);
+  const [aiTransformInitialFeature, setAiTransformInitialFeature] = useState<"translate" | "improve">("improve");
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [isWindowExpired, setIsWindowExpired] = useState(false);
   const [page, setPage] = useState(1);
@@ -845,9 +846,30 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
 
                 <PlanFeature feature="ai_prompts">
                   {messageText.trim() && (
-                    <Button onClick={() => setIsAiTransformModalOpen(true)} className="p-1.5 bg-[unset]! rounded-lg text-primary hover:text-primary hover:bg-light-primary dark:hover:bg-(--table-hover) dark:bg-(--dark-sidebar) transition-all group" title="AI Text Transform">
-                      <Sparkles size={18} className="group-hover:animate-pulse" />
-                    </Button>
+                    <div className="flex items-center gap-1">
+                      <Button
+                        onClick={() => {
+                          setAiTransformInitialFeature("translate");
+                          setIsAiTransformModalOpen(true);
+                        }}
+                        className="p-1.5 bg-[unset]! rounded-lg text-primary hover:text-primary hover:bg-light-primary dark:hover:bg-(--table-hover) dark:bg-(--dark-sidebar) transition-all group"
+                        title="Translate before sending"
+                        aria-label="Translate before sending"
+                      >
+                        <Languages size={18} />
+                      </Button>
+                      <Button
+                        onClick={() => {
+                          setAiTransformInitialFeature("improve");
+                          setIsAiTransformModalOpen(true);
+                        }}
+                        className="p-1.5 bg-[unset]! rounded-lg text-primary hover:text-primary hover:bg-light-primary dark:hover:bg-(--table-hover) dark:bg-(--dark-sidebar) transition-all group"
+                        title="AI Text Transform"
+                        aria-label="AI Text Transform"
+                      >
+                        <Sparkles size={18} className="group-hover:animate-pulse" />
+                      </Button>
+                    </div>
                   )}
                 </PlanFeature>
               </div>
@@ -866,7 +888,9 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
 
       <MediaSelectionModal isOpen={isMediaModalOpen} onClose={() => setIsMediaModalOpen(false)} onSelect={handleMediaSelect} />
       <SuggestReplyModal isOpen={isSuggestReplyModalOpen} onClose={() => setIsSuggestReplyModalOpen(false)} lastMessages={getChatContextMessages()} onUseReply={handleUseReply} />
-      <AiTextTransformModal isOpen={isAiTransformModalOpen} onClose={() => setIsAiTransformModalOpen(false)} message={messageText} onSuccess={handleTransformSuccess} />
+      {isAiTransformModalOpen && (
+        <AiTextTransformModal isOpen onClose={() => setIsAiTransformModalOpen(false)} message={messageText} onSuccess={handleTransformSuccess} initialFeature={aiTransformInitialFeature} />
+      )}
       <LocationPickerModal isOpen={isLocationModalOpen} onClose={() => setIsLocationModalOpen(false)} onSend={handleLocationSend} />
       <InteractiveMessageModal isOpen={isInteractiveModalOpen} onClose={() => setIsInteractiveModalOpen(false)} type={interactiveType} onSend={handleInteractiveSend} />
       <QuickReplyModal isOpen={isQuickReplyModalOpen} onClose={() => setIsQuickReplyModalOpen(false)} onSelect={handleUseReply} onDirectSend={handleDirectSend} />

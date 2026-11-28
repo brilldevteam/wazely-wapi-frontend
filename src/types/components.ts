@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { ReactNode } from "react";
-import { SuggestReplyMessage } from "./components/chat";
+import { AiTransformFeature, SuggestReplyMessage } from "./components/chat";
 import { AIModel } from "./settings";
 import { FormValues, ThemePreset } from "./chatTheme";
 
@@ -428,6 +428,7 @@ export interface AiTextTransformModalProps {
   onClose: () => void;
   message: string;
   onSuccess: (transformedText: string) => void;
+  initialFeature?: AiTransformFeature;
 }
 
 export interface SuggestReplyModalProps {

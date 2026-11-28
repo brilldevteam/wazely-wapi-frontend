@@ -25,7 +25,7 @@ const MessageTranslation: React.FC<MessageTranslationProps> = ({ messageText, on
       const response = await transformMessage({
         message: messageText,
         feature: "translate",
-        language: selectedLanguage.name,
+        language: selectedLanguage.code,
       }).unwrap();
 
       if (response.success && response.data?.transformed) {
