@@ -3,6 +3,7 @@ export const ROUTES = {
   Workspace: "/workspace",
   Dashboard: "/dashboard",
   ConversationReports: "/conversation_reports",
+  ResponseTimeReports: "/response_time_reports",
   Login: "/auth/login",
   SignUp: "/auth/register",
   ForgotPassword: "/auth/forgot_password",

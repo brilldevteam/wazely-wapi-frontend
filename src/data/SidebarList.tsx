@@ -22,6 +22,15 @@ export const MENUITEMS: MenuItem[] = [
     permission: "manage.conversations",
     featureKey: "analytics",
   },
+  {
+    icon: <Timer size={20} />,
+    label: "response_time_reports",
+    path: ROUTES.ResponseTimeReports,
+    section: "overview_sidebar_title",
+    order: 3,
+    permission: "manage.conversations",
+    featureKey: "analytics",
+  },
   // 2. SETUP & INTEGRATION
   {
     icon: <Plug size={20} />,

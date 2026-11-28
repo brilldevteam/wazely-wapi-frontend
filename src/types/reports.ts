@@ -14,3 +14,25 @@ export interface ConversationReportFilters {
   team_id?: string;
   workspace_id?: string;
 }
+
+export interface ResponseTimeReportData {
+  range: { start: string; end: string };
+  summary: {
+    conversations: number;
+    answered: number;
+    unanswered: number;
+    average_first_response_ms: number | null;
+    average_response_ms: number | null;
+    average_resolution_ms: number | null;
+  };
+  conversations: Array<{
+    contact: { id: string; name: string; phone_number: string | null };
+    channel: string;
+    status: "open" | "closed";
+    started_at: string;
+    first_response_ms: number | null;
+    average_response_ms: number | null;
+    resolution_ms: number | null;
+    answered: boolean;
+  }>;
+}

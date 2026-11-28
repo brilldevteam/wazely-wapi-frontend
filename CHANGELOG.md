@@ -1,5 +1,13 @@
 # Changelog
 
+## Response-time reports - 2026-11-28
+
+- Add a Response Time Reports page with average first response, average reply and average resolution metrics.
+- Add a per-conversation table showing response timings, open or closed state and clearly identified unanswered conversations.
+- Add date, channel, agent, team and workspace filtering that matches the Conversation Reports page.
+- Explain when resolution data is unavailable instead of presenting an estimated value as an exact result.
+- Add analytics-gated navigation and responsive layouts for response-time reporting.
+
 ## Conversation reports - 2026-11-28
 
 - Add a Conversation Reports page showing new, open, closed, unanswered and unassigned conversation totals.
