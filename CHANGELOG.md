@@ -1,5 +1,10 @@
 # Changelog
 
+## Out-of-hours reply scheduling - 2026-11-28
+
+- Add a searchable business timezone setting to Working Hours so closed-hours replies use the schedule customers expect regardless of the server location.
+- Improve Working Hours guidance to explain overnight schedules and the 12-hour protection against repeated automatic replies.
+
 ## Wazely CRM rollout updates - 2026-11-26
 
 ### Agent shifts and automatic chat assignment

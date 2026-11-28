@@ -15,6 +15,8 @@ export type WeekDay = "monday" | "tuesday" | "wednesday" | "thursday" | "friday"
 export interface WorkingHoursPayload {
   waba_id: string;
   is_holiday_mode: boolean;
+  /** IANA timezone the hours are in (e.g. "Asia/Qatar"). Null on records saved before this setting existed. */
+  timezone?: string | null;
   monday?: DaySchedule;
   tuesday?: DaySchedule;
   wednesday?: DaySchedule;

@@ -28,11 +28,23 @@ import { toast } from "sonner";
 import DayRow from "./working-hours/DayRow";
 import Toggle from "./working-hours/Toggle";
 
+const ZONES: string[] = typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : ["Asia/Qatar", "Asia/Colombo", "Asia/Dubai", "Asia/Kolkata", "Europe/London", "America/New_York"];
+
+const isValidTimezone = (zone: string): boolean => {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: zone }).format(new Date());
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 const WorkingHoursForm: React.FC<WorkingHoursFormProps> = ({ wabaId }) => {
   const { t } = useTranslation();
   const router = useRouter();
   const [weekState, setWeekState] = useState<WeekState>(DEFAULT_WEEK);
   const [isHolidayMode, setIsHolidayMode] = useState(false);
+  const [timezone, setTimezone] = useState<string>("Asia/Qatar");
   const initializedWabaId = useRef<string | null>(null);
 
   const { data, isLoading: isFetching } = useGetWorkingHoursQuery(wabaId, {
@@ -45,6 +57,9 @@ const WorkingHoursForm: React.FC<WorkingHoursFormProps> = ({ wabaId }) => {
     if (data?.data && initializedWabaId.current !== wabaId) {
       const d = data.data;
       setIsHolidayMode(d.is_holiday_mode ?? false);
+      // The form is initialized once per WABA from its saved server state.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (d.timezone) setTimezone(d.timezone);
 
       const newState = { ...DEFAULT_WEEK };
       WEEK_DAYS.forEach(({ key }) => {
@@ -66,9 +81,15 @@ const WorkingHoursForm: React.FC<WorkingHoursFormProps> = ({ wabaId }) => {
   }, []);
 
   const handleSave = async () => {
+    const zone = timezone.trim();
+    if (!zone || !isValidTimezone(zone)) {
+      toast.error("Please choose a valid timezone, e.g. Asia/Qatar");
+      return;
+    }
     const payload: WorkingHoursPayload = {
       waba_id: wabaId,
       is_holiday_mode: isHolidayMode,
+      timezone: zone,
     };
     WEEK_DAYS.forEach(({ key }) => {
       payload[key] = weekState[key];
@@ -170,6 +191,30 @@ const WorkingHoursForm: React.FC<WorkingHoursFormProps> = ({ wabaId }) => {
             </div>
           </div>
           <Toggle checked={isHolidayMode} onChange={setIsHolidayMode} />
+        </div>
+
+        <div className="flex flex-wrap gap-4 items-center justify-between sm:p-6 p-4 rounded-lg border bg-slate-50/50 border-slate-100 dark:bg-(--page-body-bg) dark:border-(--card-border-color)">
+          <div className="min-w-0">
+            <label htmlFor="working-hours-timezone" className="text-base font-bold text-slate-800 dark:text-white">
+              Timezone
+            </label>
+            <p className="text-sm mt-1 text-slate-500">
+              The hours below are in this timezone. Customers who message outside these hours get your &quot;Out of working hours&quot; reply once (at most every 12 hours). For hours past midnight, set an end time earlier than the start, e.g. 20:00 – 02:00.
+            </p>
+          </div>
+          <input
+            id="working-hours-timezone"
+            list="working-hours-timezones"
+            value={timezone}
+            onChange={(event) => setTimezone(event.target.value)}
+            placeholder="Search timezone"
+            className="h-10 w-full sm:w-64 rounded-lg border border-slate-200 dark:border-(--card-border-color) bg-white dark:bg-(--card-color) px-3 text-sm text-slate-700 dark:text-white focus:outline-none focus:border-primary"
+          />
+          <datalist id="working-hours-timezones">
+            {ZONES.map((zone) => (
+              <option key={zone} value={zone} />
+            ))}
+          </datalist>
         </div>
 
         {isFetching && !initializedWabaId.current ? (
