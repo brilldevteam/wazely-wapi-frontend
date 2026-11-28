@@ -13,6 +13,15 @@ export const MENUITEMS: MenuItem[] = [
     order: 1,
     permission: "view.dashboard",
   },
+  {
+    icon: <ChartSpline size={20} />,
+    label: "conversation_reports",
+    path: ROUTES.ConversationReports,
+    section: "overview_sidebar_title",
+    order: 2,
+    permission: "manage.conversations",
+    featureKey: "analytics",
+  },
   // 2. SETUP & INTEGRATION
   {
     icon: <Plug size={20} />,

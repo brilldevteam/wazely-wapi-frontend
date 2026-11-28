@@ -1,5 +1,12 @@
 # Changelog
 
+## Conversation reports - 2026-11-28
+
+- Add a Conversation Reports page showing new, open, closed, unanswered and unassigned conversation totals.
+- Add incoming and outgoing message summaries and a channel-by-channel workload breakdown, including click-to-chat ad referrals.
+- Add date, channel, agent and team filters so supervisors can inspect the exact part of the customer-service workload they need.
+- Add analytics-gated report navigation and a responsive layout for desktop and mobile screens.
+
 ## Shared conversation visibility - 2026-11-28
 
 - Change the conversation inbox so agents can see the full team workload with clear You, agent, department, Waiting and Unassigned ownership labels.

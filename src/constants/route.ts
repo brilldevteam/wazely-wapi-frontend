@@ -2,6 +2,7 @@ export const ROUTES = {
   Landing: "/",
   Workspace: "/workspace",
   Dashboard: "/dashboard",
+  ConversationReports: "/conversation_reports",
   Login: "/auth/login",
   SignUp: "/auth/register",
   ForgotPassword: "/auth/forgot_password",
