@@ -4,6 +4,7 @@ export const ROUTES = {
   Dashboard: "/dashboard",
   ConversationReports: "/conversation_reports",
   ResponseTimeReports: "/response_time_reports",
+  AgentPerformanceReports: "/agent_performance_reports",
   Login: "/auth/login",
   SignUp: "/auth/register",
   ForgotPassword: "/auth/forgot_password",

@@ -31,6 +31,15 @@ export const MENUITEMS: MenuItem[] = [
     permission: "manage.conversations",
     featureKey: "analytics",
   },
+  {
+    icon: <UserStar size={20} />,
+    label: "agent_performance_reports",
+    path: ROUTES.AgentPerformanceReports,
+    section: "overview_sidebar_title",
+    order: 4,
+    permission: "manage.conversations",
+    featureKey: "analytics",
+  },
   // 2. SETUP & INTEGRATION
   {
     icon: <Plug size={20} />,

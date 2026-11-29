@@ -1,5 +1,13 @@
 # Changelog
 
+## Agent performance reports - 2026-11-29
+
+- Add an Agent Performance Reports page showing assigned and closed conversations, response times and transfers for each agent.
+- Add date, channel, agent, team and workspace filtering that matches the other conversation reports.
+- Add separate transferred-in and transferred-out figures so supervisors can understand how conversations move between staff.
+- Explain that older activity is shown only when the responsible agent was recorded, avoiding misleading performance credit.
+- Add analytics-gated navigation and responsive layouts for agent performance reporting.
+
 ## Response-time reports - 2026-11-28
 
 - Add a Response Time Reports page with average first response, average reply and average resolution metrics.

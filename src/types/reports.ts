@@ -36,3 +36,25 @@ export interface ResponseTimeReportData {
     answered: boolean;
   }>;
 }
+
+export interface AgentPerformanceReportData {
+  range: { start: string; end: string };
+  summary: {
+    agents: number;
+    conversations_assigned: number;
+    conversations_closed: number;
+    transfers: number;
+    average_first_response_ms: number | null;
+    average_response_ms: number | null;
+  };
+  agents: Array<{
+    agent: { id: string; name: string; email: string; active: boolean; team_id: string | null; team_name: string | null };
+    conversations_assigned: number;
+    conversations_closed: number;
+    average_first_response_ms: number | null;
+    average_response_ms: number | null;
+    transfers_in: number;
+    transfers_out: number;
+    transfers_total: number;
+  }>;
+}
