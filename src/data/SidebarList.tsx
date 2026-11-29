@@ -40,6 +40,16 @@ export const MENUITEMS: MenuItem[] = [
     permission: "manage.conversations",
     featureKey: "analytics",
   },
+  {
+    icon: <HatGlasses size={20} />,
+    label: "supervisor_live_view",
+    path: ROUTES.SupervisorLiveView,
+    section: "overview_sidebar_title",
+    order: 5,
+    permission: "manage.conversations",
+    roles: ["user", "admin", "super_admin"],
+    featureKey: "analytics",
+  },
   // 2. SETUP & INTEGRATION
   {
     icon: <Plug size={20} />,

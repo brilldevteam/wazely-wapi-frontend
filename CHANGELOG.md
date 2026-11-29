@@ -1,5 +1,13 @@
 # Changelog
 
+## Supervisor live view - 2026-11-29
+
+- Add a real-time Supervisor Live View showing current conversations, responsible agents and teams, latest messages and attention states.
+- Add filters for agent, team, channel, conversation status, assignment status and unanswered conversations.
+- Add clear open, unassigned, unanswered and unread indicators so supervisors can prioritize daily work.
+- Open monitored conversations in the existing shared inbox without changing their assignment merely by viewing them.
+- Restrict navigation to non-agent roles and refresh the view from the existing secure conversation socket events.
+
 ## Agent performance reports - 2026-11-29
 
 - Add an Agent Performance Reports page showing assigned and closed conversations, response times and transfers for each agent.
