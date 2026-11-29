@@ -1,5 +1,6 @@
 import ResponseTimeReports from "@/src/components/reports/ResponseTimeReports";
+import NonAgentReportGate from "@/src/components/reports/NonAgentReportGate";
 
 export default function ResponseTimeReportsPage() {
-  return <ResponseTimeReports />;
+  return <NonAgentReportGate><ResponseTimeReports /></NonAgentReportGate>;
 }

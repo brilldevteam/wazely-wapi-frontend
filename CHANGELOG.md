@@ -1,5 +1,10 @@
 # Changelog
 
+## QA fixes - 2026-11-29
+
+- Hide conversation, response-time and agent-performance reports from agent navigation to protect customer details and coworker metrics.
+- Add direct-page access protection so agents receive a clear access-denied screen when opening a supervisor report URL.
+
 ## Report filters and exports - 2026-11-29
 
 - Add CSV and Excel download actions to conversation, response-time and agent-performance reports.

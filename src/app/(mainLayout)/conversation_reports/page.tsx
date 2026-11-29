@@ -1,5 +1,6 @@
 import ConversationReports from "@/src/components/reports/ConversationReports";
+import NonAgentReportGate from "@/src/components/reports/NonAgentReportGate";
 
 export default function ConversationReportsPage() {
-  return <ConversationReports />;
+  return <NonAgentReportGate><ConversationReports /></NonAgentReportGate>;
 }

@@ -20,6 +20,7 @@ export const MENUITEMS: MenuItem[] = [
     section: "overview_sidebar_title",
     order: 2,
     permission: "manage.conversations",
+    roles: ["user", "admin", "super_admin"],
     featureKey: "analytics",
   },
   {
@@ -29,6 +30,7 @@ export const MENUITEMS: MenuItem[] = [
     section: "overview_sidebar_title",
     order: 3,
     permission: "manage.conversations",
+    roles: ["user", "admin", "super_admin"],
     featureKey: "analytics",
   },
   {
@@ -38,6 +40,7 @@ export const MENUITEMS: MenuItem[] = [
     section: "overview_sidebar_title",
     order: 4,
     permission: "manage.conversations",
+    roles: ["user", "admin", "super_admin"],
     featureKey: "analytics",
   },
   {
