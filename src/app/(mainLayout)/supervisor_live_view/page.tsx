@@ -1,5 +1,6 @@
 import SupervisorLiveView from "@/src/components/reports/SupervisorLiveView";
+import NonAgentReportGate from "@/src/components/reports/NonAgentReportGate";
 
 export default function SupervisorLiveViewPage() {
-  return <SupervisorLiveView />;
+  return <NonAgentReportGate><SupervisorLiveView /></NonAgentReportGate>;
 }

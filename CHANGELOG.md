@@ -1,5 +1,9 @@
 # Changelog
 
+## QA fixes 2 - 2026-11-29
+
+- Add direct-page access protection to Supervisor Live View so agents receive the same access-denied experience as other supervisor reports.
+
 ## QA fixes - 2026-11-29
 
 - Hide conversation, response-time and agent-performance reports from agent navigation to protect customer details and coworker metrics.
