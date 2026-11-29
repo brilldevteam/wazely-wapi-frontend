@@ -1,5 +1,12 @@
 # Changelog
 
+## Report filters and exports - 2026-11-29
+
+- Add CSV and Excel download actions to conversation, response-time and agent-performance reports.
+- Apply the visible date, channel, agent, team and workspace filters to every downloaded report so exported figures match the screen.
+- Add clear download progress, success and failure feedback and prevent empty reports from being exported.
+- Add a one-click filter reset with an active-filter count that remains usable on narrow mobile screens.
+
 ## Supervisor live view - 2026-11-29
 
 - Add a real-time Supervisor Live View showing current conversations, responsible agents and teams, latest messages and attention states.

@@ -5,6 +5,7 @@ import { useGetAgentPerformanceReportQuery } from "@/src/redux/api/reportApi";
 import { useGetTeamsQuery } from "@/src/redux/api/teamApi";
 import { useAppSelector } from "@/src/redux/hooks";
 import type { Agent, Team } from "@/src/types/components";
+import ReportActions from "./ReportActions";
 import { ArrowLeftRight, CheckCheck, MessageCircleReply, UsersRound } from "lucide-react";
 import { useMemo, useState } from "react";
 
@@ -22,7 +23,8 @@ const duration = (value: number | null) => {
 const AgentPerformanceReports = () => {
   const today = useMemo(() => new Date(), []);
   const start = useMemo(() => new Date(today.getTime() - 29 * 86400000), [today]);
-  const [filters, setFilters] = useState({ start_date: dateInput(start), end_date: dateInput(today), channel: "", agent_id: "", team_id: "" });
+  const initialFilters = useMemo(() => ({ start_date: dateInput(start), end_date: dateInput(today), channel: "", agent_id: "", team_id: "" }), [start, today]);
+  const [filters, setFilters] = useState(initialFilters);
   const workspaceId = useAppSelector((state) => state.workspace.selectedWorkspace?._id);
   const { data, isLoading, isFetching, error } = useGetAgentPerformanceReportQuery({ ...filters, channel: filters.channel || undefined, agent_id: filters.agent_id || undefined, team_id: filters.team_id || undefined, workspace_id: workspaceId });
   const { data: agentsResult } = useGetAgentDataQuery({ limit: 1000, status: "active" });
@@ -31,6 +33,8 @@ const AgentPerformanceReports = () => {
   const teams = teamsResult?.data?.teams || [];
   const report = data?.data;
   const set = (key: string, value: string) => setFilters((current) => ({ ...current, [key]: value }));
+  const activeFilterCount = [filters.channel, filters.agent_id, filters.team_id].filter(Boolean).length + Number(filters.start_date !== initialFilters.start_date || filters.end_date !== initialFilters.end_date);
+  const exportFilters = { ...filters, channel: filters.channel || undefined, agent_id: filters.agent_id || undefined, team_id: filters.team_id || undefined, workspace_id: workspaceId };
   const cards = [
     ["Agents reviewed", report?.summary.agents ?? 0, UsersRound],
     ["Assigned conversations", report?.summary.conversations_assigned ?? 0, MessageCircleReply],
@@ -49,6 +53,7 @@ const AgentPerformanceReports = () => {
         <select aria-label="Team" value={filters.team_id} onChange={(event) => set("team_id", event.target.value)} className="col-span-2 rounded-lg border bg-white px-3 py-2 text-sm lg:col-span-1 dark:bg-(--card-color)"><option value="">All teams</option>{teams.map((team: Team) => <option key={team._id} value={team._id}>{team.name}</option>)}</select>
       </div>
     </div>
+    <ReportActions report="agent-performance" filters={exportFilters} activeFilterCount={activeFilterCount} disabled={isLoading || isFetching || !report?.summary.agents} onReset={() => setFilters(initialFilters)} />
     {error && <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-700">The agent-performance report could not be loaded.</div>}
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">{cards.map(([label, value, Icon]) => <div key={label} className="rounded-xl border bg-white p-4 dark:bg-(--card-color)"><Icon className="mb-4 text-emerald-600" /><p className="text-xl font-bold">{isLoading || isFetching ? "..." : value}</p><p className="text-xs text-slate-500">{label}</p></div>)}</div>
     <div className="rounded-xl border bg-white p-4 dark:bg-(--card-color)"><p className="text-sm font-semibold">Team response averages</p><div className="mt-2 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-600"><span>First response: <strong>{duration(report?.summary.average_first_response_ms ?? null)}</strong></span><span>Average response: <strong>{duration(report?.summary.average_response_ms ?? null)}</strong></span></div></div>

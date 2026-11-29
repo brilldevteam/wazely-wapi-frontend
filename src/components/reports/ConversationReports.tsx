@@ -5,6 +5,7 @@ import { useGetConversationReportQuery } from "@/src/redux/api/reportApi";
 import { useGetTeamsQuery } from "@/src/redux/api/teamApi";
 import { useAppSelector } from "@/src/redux/hooks";
 import type { Agent, Team } from "@/src/types/components";
+import ReportActions from "./ReportActions";
 import { ArrowDownLeft, ArrowUpRight, CircleAlert, Clock3, MessageCircle, MessagesSquare } from "lucide-react";
 import { useMemo, useState } from "react";
 
@@ -13,7 +14,8 @@ const dateInput = (date: Date) => date.toISOString().slice(0, 10);
 const ConversationReports = () => {
   const today = useMemo(() => new Date(), []);
   const initialStart = useMemo(() => new Date(today.getTime() - 29 * 86400000), [today]);
-  const [filters, setFilters] = useState({ start_date: dateInput(initialStart), end_date: dateInput(today), channel: "", agent_id: "", team_id: "" });
+  const initialFilters = useMemo(() => ({ start_date: dateInput(initialStart), end_date: dateInput(today), channel: "", agent_id: "", team_id: "" }), [initialStart, today]);
+  const [filters, setFilters] = useState(initialFilters);
   const workspaceId = useAppSelector((state) => state.workspace.selectedWorkspace?._id);
   const { data, isLoading, isFetching, error } = useGetConversationReportQuery({
     ...filters,
@@ -29,6 +31,8 @@ const ConversationReports = () => {
   const report = data?.data;
   const maxChannel = Math.max(1, ...(report?.channels.map((item) => item.count) || [1]));
   const set = (key: string, value: string) => setFilters((current) => ({ ...current, [key]: value }));
+  const activeFilterCount = [filters.channel, filters.agent_id, filters.team_id].filter(Boolean).length + Number(filters.start_date !== initialFilters.start_date || filters.end_date !== initialFilters.end_date);
+  const exportFilters = { ...filters, channel: filters.channel || undefined, agent_id: filters.agent_id || undefined, team_id: filters.team_id || undefined, workspace_id: workspaceId };
   const cards = [
     ["Total conversations", report?.totals.conversations ?? 0, MessagesSquare, "text-blue-600 bg-blue-50"],
     ["New conversations", report?.status.new ?? 0, MessageCircle, "text-emerald-600 bg-emerald-50"],
@@ -49,6 +53,7 @@ const ConversationReports = () => {
         </div>
       </div>
 
+      <ReportActions report="conversations" filters={exportFilters} activeFilterCount={activeFilterCount} disabled={isLoading || isFetching || !report?.totals.conversations} onReset={() => setFilters(initialFilters)} />
       {error ? <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-700">The report could not be loaded. Check your analytics access and try again.</div> : null}
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">{cards.map(([label, value, Icon, color]) => <div key={label} className="rounded-xl border bg-white p-4 dark:bg-(--card-color)"><div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-lg ${color}`}><Icon size={20} /></div><p className="text-2xl font-bold">{isLoading || isFetching ? "..." : value.toLocaleString()}</p><p className="text-xs text-slate-500">{label}</p></div>)}</div>
 
