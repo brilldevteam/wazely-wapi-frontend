@@ -1,5 +1,9 @@
 # Changelog
 
+## Report menu names - 2026-11-29
+
+- Show readable names for the Conversation reports, Response time reports, Agent performance reports and Supervisor live view menu items instead of raw translation keys.
+
 ## QA fixes 2 - 2026-11-29
 
 - Add direct-page access protection to Supervisor Live View so agents receive the same access-denied experience as other supervisor reports.
