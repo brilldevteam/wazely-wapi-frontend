@@ -5,11 +5,10 @@ import { useAppSelector } from "@/src/redux/hooks";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import Loading from "../app/loading";
-import { ROUTES } from "../constants";
+import { ROUTES, isReportPath } from "../constants";
 import { useFeatureAccess } from "@/src/hooks/useFeatureAccess";
 
 const RESTRICTED_PATHS = [ROUTES.Orders, ROUTES.Catalogues, ROUTES.Webhooks, ROUTES.AppointmentBooking, ROUTES.WhatsappForm, ROUTES.AICall, ROUTES.AICallAgents, ROUTES.AICallLogs, ROUTES.AICallAgentsCreate, ROUTES.AICallAgentsEdit];
-const REPORT_PATHS = [ROUTES.ConversationReports, ROUTES.ResponseTimeReports, ROUTES.AgentPerformanceReports, ROUTES.SupervisorLiveView];
 
 interface FeatureGuardProps {
   children: React.ReactNode;
@@ -26,7 +25,7 @@ const FeatureGuard: React.FC<FeatureGuardProps> = ({ children }) => {
 
   const isRestricted = useMemo(() => {
     if (featureLoading) return false;
-    if (user?.role === "agent" && REPORT_PATHS.some((path) => pathname === path || pathname.startsWith(path + "/"))) return false;
+    if (user?.role === "agent" && isReportPath(pathname)) return false;
     // 1. Baileys restriction
     if (isBaileys && RESTRICTED_PATHS.some((path) => pathname === path || pathname.startsWith(path + "/"))) {
       return true;

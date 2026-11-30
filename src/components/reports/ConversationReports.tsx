@@ -8,6 +8,7 @@ import type { Agent, Team } from "@/src/types/components";
 import ReportActions from "./ReportActions";
 import { ArrowDownLeft, ArrowUpRight, CircleAlert, Clock3, MessageCircle, MessagesSquare } from "lucide-react";
 import { useMemo, useState } from "react";
+import { channelLabel, REPORT_CHANNELS } from "@/src/utils/reportLabels";
 
 const dateInput = (date: Date) => date.toISOString().slice(0, 10);
 
@@ -47,7 +48,7 @@ const ConversationReports = () => {
         <div className="grid w-full grid-cols-2 gap-2 lg:w-auto lg:grid-cols-5">
           <input aria-label="Start date" type="date" value={filters.start_date} onChange={(e) => set("start_date", e.target.value)} className="rounded-lg border bg-white px-3 py-2 text-sm dark:bg-(--card-color)" />
           <input aria-label="End date" type="date" value={filters.end_date} onChange={(e) => set("end_date", e.target.value)} className="rounded-lg border bg-white px-3 py-2 text-sm dark:bg-(--card-color)" />
-          <select aria-label="Channel" value={filters.channel} onChange={(e) => set("channel", e.target.value)} className="rounded-lg border bg-white px-3 py-2 text-sm dark:bg-(--card-color)"><option value="">All channels</option>{["whatsapp", "instagram", "facebook", "ads", "telegram", "twitter"].map((item) => <option key={item} value={item}>{item[0].toUpperCase() + item.slice(1)}</option>)}</select>
+          <select aria-label="Channel" value={filters.channel} onChange={(e) => set("channel", e.target.value)} className="rounded-lg border bg-white px-3 py-2 text-sm dark:bg-(--card-color)"><option value="">All channels</option>{REPORT_CHANNELS.map((item) => <option key={item} value={item}>{channelLabel(item)}</option>)}</select>
           <select aria-label="Agent" value={filters.agent_id} onChange={(e) => set("agent_id", e.target.value)} className="rounded-lg border bg-white px-3 py-2 text-sm dark:bg-(--card-color)"><option value="">All agents</option>{agents.map((agent: Agent) => <option key={agent._id} value={agent._id}>{agent.name}</option>)}</select>
           <select aria-label="Team" value={filters.team_id} onChange={(e) => set("team_id", e.target.value)} className="col-span-2 rounded-lg border bg-white px-3 py-2 text-sm lg:col-span-1 dark:bg-(--card-color)"><option value="">All teams</option>{teams.map((team: Team) => <option key={team._id} value={team._id}>{team.name}</option>)}</select>
         </div>
@@ -60,7 +61,7 @@ const ConversationReports = () => {
       <div className="grid gap-4 lg:grid-cols-3">
         <section className="rounded-xl border bg-white p-5 dark:bg-(--card-color)"><h2 className="mb-4 font-bold">Conversation status</h2>{[["New", report?.status.new], ["Open", report?.status.open], ["Closed", report?.status.closed]].map(([label, value]) => <div key={label as string} className="flex justify-between border-b py-3 last:border-0"><span className="text-sm text-slate-500">{label}</span><strong>{value ?? 0}</strong></div>)}</section>
         <section className="rounded-xl border bg-white p-5 dark:bg-(--card-color)"><h2 className="mb-4 font-bold">Message direction</h2><div className="grid grid-cols-2 gap-3"><div className="rounded-lg bg-emerald-50 p-4 text-emerald-700"><ArrowDownLeft className="mb-3" /><strong className="text-2xl">{report?.messages.incoming ?? 0}</strong><p className="text-xs">Incoming</p></div><div className="rounded-lg bg-blue-50 p-4 text-blue-700"><ArrowUpRight className="mb-3" /><strong className="text-2xl">{report?.messages.outgoing ?? 0}</strong><p className="text-xs">Outgoing</p></div></div><p className="mt-4 text-sm text-slate-500">Total messages <strong className="float-right text-slate-900 dark:text-white">{report?.messages.total ?? 0}</strong></p></section>
-        <section className="rounded-xl border bg-white p-5 dark:bg-(--card-color)"><h2 className="mb-4 font-bold">Conversations by channel</h2><div className="space-y-3">{report?.channels.map((item) => <div key={item.channel}><div className="mb-1 flex justify-between text-sm"><span className="capitalize">{item.channel}</span><strong>{item.count}</strong></div><div className="h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-emerald-500" style={{ width: `${(item.count / maxChannel) * 100}%` }} /></div></div>)}</div></section>
+        <section className="rounded-xl border bg-white p-5 dark:bg-(--card-color)"><h2 className="mb-4 font-bold">Conversations by channel</h2><div className="space-y-3">{report?.channels.map((item) => <div key={item.channel}><div className="mb-1 flex justify-between text-sm"><span>{channelLabel(item.channel)}</span><strong>{item.count}</strong></div><div className="h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-emerald-500" style={{ width: `${(item.count / maxChannel) * 100}%` }} /></div></div>)}</div></section>
       </div>
     </div>
   );

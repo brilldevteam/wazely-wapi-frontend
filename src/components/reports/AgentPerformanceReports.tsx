@@ -8,6 +8,7 @@ import type { Agent, Team } from "@/src/types/components";
 import ReportActions from "./ReportActions";
 import { ArrowLeftRight, CheckCheck, MessageCircleReply, UsersRound } from "lucide-react";
 import { useMemo, useState } from "react";
+import { channelLabel, REPORT_CHANNELS } from "@/src/utils/reportLabels";
 
 const dateInput = (date: Date) => date.toISOString().slice(0, 10);
 const duration = (value: number | null) => {
@@ -48,7 +49,7 @@ const AgentPerformanceReports = () => {
       <div className="grid w-full grid-cols-2 gap-2 lg:w-auto lg:grid-cols-5">
         <input aria-label="Start date" type="date" value={filters.start_date} onChange={(event) => set("start_date", event.target.value)} className="rounded-lg border bg-white px-3 py-2 text-sm dark:bg-(--card-color)" />
         <input aria-label="End date" type="date" value={filters.end_date} onChange={(event) => set("end_date", event.target.value)} className="rounded-lg border bg-white px-3 py-2 text-sm dark:bg-(--card-color)" />
-        <select aria-label="Channel" value={filters.channel} onChange={(event) => set("channel", event.target.value)} className="rounded-lg border bg-white px-3 py-2 text-sm dark:bg-(--card-color)"><option value="">All channels</option>{["whatsapp", "instagram", "facebook", "ads", "telegram", "twitter"].map((item) => <option key={item} value={item}>{item[0].toUpperCase() + item.slice(1)}</option>)}</select>
+        <select aria-label="Channel" value={filters.channel} onChange={(event) => set("channel", event.target.value)} className="rounded-lg border bg-white px-3 py-2 text-sm dark:bg-(--card-color)"><option value="">All channels</option>{REPORT_CHANNELS.map((item) => <option key={item} value={item}>{channelLabel(item)}</option>)}</select>
         <select aria-label="Agent" value={filters.agent_id} onChange={(event) => set("agent_id", event.target.value)} className="rounded-lg border bg-white px-3 py-2 text-sm dark:bg-(--card-color)"><option value="">All agents</option>{agents.map((agent) => <option key={agent._id} value={agent._id}>{agent.name}</option>)}</select>
         <select aria-label="Team" value={filters.team_id} onChange={(event) => set("team_id", event.target.value)} className="col-span-2 rounded-lg border bg-white px-3 py-2 text-sm lg:col-span-1 dark:bg-(--card-color)"><option value="">All teams</option>{teams.map((team: Team) => <option key={team._id} value={team._id}>{team.name}</option>)}</select>
       </div>

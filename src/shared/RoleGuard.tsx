@@ -9,7 +9,7 @@ import { usePermissions } from "../hooks/usePermissions";
 import { useGetMyPermissionsQuery } from "../redux/api/authApi";
 import { useAppDispatch } from "../redux/hooks";
 import { setPermissions } from "../redux/reducers/authSlice";
-import { ROUTES } from "../constants";
+import { isReportPath } from "../constants";
 
 interface RoleGuardProps {
   children: React.ReactNode;
@@ -44,6 +44,10 @@ const RoleGuard: React.FC<RoleGuardProps> = ({ children }) => {
     if (pathname.startsWith("/auth")) return true;
 
     if (!isAuthenticated) return true;
+
+    // Agents may open a supervisor report URL: the page itself shows Access
+    // Denied (NonAgentReportGate) and the report API rejects them.
+    if (user?.role === "agent" && isReportPath(pathname)) return true;
 
     // The main layout initializes the selected workspace. Allow it to mount
     // before evaluating workspace-scoped permissions.

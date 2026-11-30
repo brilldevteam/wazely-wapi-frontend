@@ -115,3 +115,9 @@ const GUEST_PATH_PREFIXES = ["/landing", "/auth", "/page", "/product", "/channel
 /** Pages anyone can open without logging in (the landing page, login/register, public pages). */
 export const isGuestPath = (pathname: string): boolean =>
   pathname === ROUTES.Landing || GUEST_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+
+/** Supervisor report pages. Agents may open the URL, but the page shows Access Denied. */
+export const REPORT_PATHS = [ROUTES.ConversationReports, ROUTES.ResponseTimeReports, ROUTES.AgentPerformanceReports, ROUTES.SupervisorLiveView];
+
+export const isReportPath = (pathname: string): boolean =>
+  REPORT_PATHS.some((path) => pathname === path || pathname.startsWith(path + "/"));

@@ -1,5 +1,10 @@
 # Changelog
 
+## Report polish - 2026-11-30
+
+- Show agents a clear Access Denied screen when they open a supervisor report link, instead of silently returning them to the dashboard.
+- Show channel and status names consistently on report screens (WhatsApp, Instagram, Open, Resolved) to match the downloaded reports.
+
 ## UAT fixes 5b - 2026-11-30
 
 - Fix the shift deletion confirmation so assigned-agent counts use the correct singular or plural wording.
