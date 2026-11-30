@@ -1,5 +1,14 @@
 # Changelog
 
+## UAT fixes - 2026-11-30
+
+- Improve shift cards with grouped working days, clear all-day labels and correct agent-count wording.
+- Improve shift editing on narrow screens by stacking time fields so complete values remain visible.
+- Improve the mobile chat header so customer names receive a full row before conversation actions.
+- Hide resolve, notes and clear-chat controls when agents inspect a coworker's read-only conversation.
+- Show the access-denied screen when agents directly open supervisor report routes.
+- Improve supervisor status and channel presentation for easier scanning.
+
 ## Report menu names - 2026-11-29
 
 - Show readable names for the Conversation reports, Response time reports, Agent performance reports and Supervisor live view menu items instead of raw translation keys.

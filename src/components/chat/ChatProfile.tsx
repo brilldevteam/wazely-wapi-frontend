@@ -89,6 +89,7 @@ const ChatProfile = () => {
   const chatbots = chatbotsResult?.data || [];
   const { user } = useAppSelector((state) => state.auth);
   const isAgent = user?.role === "agent";
+  const isReadOnlyCoworker = isAgent && !selectedChat?.assignment?.is_mine;
   const [addChatNote, { isLoading: isAddingNote }] = useAddChatNoteMutation();
   const [deleteChatNote] = useDeleteChatNoteMutation();
   const [deleteContact] = useDeleteContactMutation();
@@ -395,17 +396,17 @@ const ChatProfile = () => {
             />
           )}
 
-          <ProfileChatNote
+          {!isReadOnlyCoworker && <ProfileChatNote
             notes={profileData?.notes || []}
             onSave={handleSaveNote}
             onDelete={handleDeleteNote}
             isLoading={isAddingNote}
-          />
+          />}
 
-          <ProfileClearChat
+          {!isReadOnlyCoworker && <ProfileClearChat
             onClearChat={handleClearChat}
             isLoading={isClearingChat}
-          />
+          />}
 
           <ProfileMediaAssets media={profileData?.media || {}} />
         </div>

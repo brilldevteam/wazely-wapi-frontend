@@ -53,6 +53,7 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
   const { is_demo_mode } = useAppSelector((state) => state.setting);
   const isAgent = user?.role === "agent";
   const { selectedChat, selectedPhoneNumberId, isMobileScreen, replyToMessage } = useAppSelector((state: RootState) => state.chat);
+  const isReadOnlyCoworker = isAgent && !selectedChat?.assignment?.is_mine;
   const { selectedWorkspace } = useAppSelector((state) => state.workspace);
   const isBaileys = selectedWorkspace?.waba_type === "baileys";
 
@@ -623,18 +624,18 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
 
   return (
     <div className={cn("relative flex-1 flex flex-col h-full dark:bg-(--card-color)! text-slate-900 dark:text-white bg-white border dark:border-(--card-border-color) rounded-t-none rounded-lg border-gray-100 overflow-hidden", !isModal && "max-w-[calc(100vw-364px)] [@media(max-width:991px)]:max-w-full")}>
-      <div className="h-14 whitespace-nowrap flex-wrap [@media(min-width:768px)_and_(max-width:817px)]:h-30 [@media(max-width:430px)]:flex-wrap [@media(max-width:553px)]:h-35 [@media(max-width:430px)]:h-25 [@media(max-width:430px)]:gap-3 [@media(max-width:430px)]:p-2 [@media(max-width:452px)]:h-25 rounded-t-lg border-b border-gray-200 dark:bg-(--card-color)! dark:border-(--card-border-color) flex items-center justify-between sm:px-4 px-2 sticky top-0 z-10 cursor-pointer" style={{ backgroundColor: `${userSettingData?.theme_color == "null" ? "var(--background)" : "color-mix(in srgb, var(--chat-theme-color) , transparent 85%)"}` }}>
+      <div className="min-h-14 whitespace-nowrap flex-wrap [@media(min-width:768px)_and_(max-width:817px)]:min-h-30 [@media(max-width:553px)]:gap-2 [@media(max-width:553px)]:p-2 rounded-t-lg border-b border-gray-200 dark:bg-(--card-color)! dark:border-(--card-border-color) flex items-center justify-between sm:px-4 px-2 sticky top-0 z-10 cursor-pointer" style={{ backgroundColor: `${userSettingData?.theme_color == "null" ? "var(--background)" : "color-mix(in srgb, var(--chat-theme-color) , transparent 85%)"}` }}>
         {isMobileScreen && (
           <div onClick={handleSidebar} className="cursor-pointer">
             <ChevronLeft size={20} />
           </div>
         )}
-        <div className="flex items-center gap-3 contact-info [@media(max-width:991px)]:mr-auto rtl:[@media(max-width:991px)]:mr-0 rtl:[@media(max-width:991px)]:ml-auto" onClick={() => !isModal && onToggleProfile()}>
+        <div className="flex min-w-0 flex-1 items-center gap-3 contact-info [@media(max-width:991px)]:mr-auto rtl:[@media(max-width:991px)]:mr-0 rtl:[@media(max-width:991px)]:ml-auto" onClick={() => !isModal && onToggleProfile()}>
           <div className="h-10 w-10 rounded-full flex items-center justify-center text-white font-bold overflow-hidden" style={{ backgroundColor: userSettingData?.theme_color == "null" ? "var(--primary)" : "var(--chat-theme-color)" }}>
             {currentContactAvatar ? <Image src={currentContactAvatar} alt={currentContactName || ""} width={40} height={40} className="object-cover" unoptimized /> : getInitials(app_name || "W")}
           </div>
-          <div className="flex flex-col justify-center">
-            <h3 className="font-semibold text-sm truncate [@media(max-width:390px)]:max-w-16.5">
+          <div className="min-w-0 flex-1 flex flex-col justify-center">
+            <h3 className="font-semibold text-sm truncate">
               {displayName}
             </h3>
             {displaySubName && (
@@ -644,7 +645,7 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
             )}
           </div>
         </div>
-        <div className="flex items-center sm:gap-1 gap-0 [@media(max-width:430px)]:ml-auto rtl:[@media(max-width:430px)]:ml-0 rtl:[@media(max-width:430px)]:mr-auto [@media(max-width:430px)]:flex-wrap">
+        <div className="flex items-center sm:gap-1 gap-0 [@media(max-width:430px)]:w-full [@media(max-width:430px)]:justify-end [@media(max-width:430px)]:ml-auto rtl:[@media(max-width:430px)]:ml-0 rtl:[@media(max-width:430px)]:mr-auto [@media(max-width:430px)]:flex-wrap">
           {lastInboundTime && !isBaileys && (
             <div className="mr-2">
               <WhatsAppTimer key={currentContactId} lastInboundTime={lastInboundTime} onExpire={handleTimerExpire} />
@@ -656,7 +657,7 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
             </Button>
           )}
 
-          <Button
+          {!isReadOnlyCoworker && <Button
             variant="ghost"
             size="sm"
             onClick={handleToggleStatus}
@@ -673,7 +674,7 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
             }
           >
             {isStatusUpdating ? <Loader2 size={14} className="animate-spin" /> : selectedChat?.contact?.chat_status === "open" ? "Resolve" : "Reopen"}
-          </Button>
+          </Button>}
           <PlanFeature feature="template_bots">
             {!isAgent && (
               <Button variant="ghost" size="icon" onClick={() => {
@@ -757,7 +758,7 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
         </div>
       )}
 
-      {user?.role === "agent" && !selectedChat?.assignment?.is_mine ? (
+      {isReadOnlyCoworker ? (
         <div className="border-t border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm text-amber-800 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
           {selectedChat?.assignment?.agent
             ? `Read-only: this conversation is assigned to ${selectedChat.assignment.agent.name}.`
