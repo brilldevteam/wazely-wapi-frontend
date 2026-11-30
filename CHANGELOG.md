@@ -1,5 +1,9 @@
 # Changelog
 
+## UAT fixes 5b - 2026-11-30
+
+- Fix the shift deletion confirmation so assigned-agent counts use the correct singular or plural wording.
+
 ## UAT fixes - 2026-11-30
 
 - Improve shift cards with grouped working days, clear all-day labels and correct agent-count wording.
