@@ -61,6 +61,7 @@ export interface AgentPerformanceReportData {
 
 export interface SupervisorLiveViewData {
   summary: { conversations: number; open: number; unassigned: number; unanswered: number };
+  customer_phone_hidden: boolean;
   conversations: Array<{
     contact: { id: string; name: string; phone_number: string | null };
     channel: string;

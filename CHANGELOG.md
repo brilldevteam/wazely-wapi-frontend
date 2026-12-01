@@ -1,5 +1,10 @@
 # Changelog
 
+## Supervisor Live View privacy fix - 2026-12-01
+
+- Match the shared inbox privacy setting in Supervisor Live View by hiding customer names and phone numbers from permitted agents who have Hide Phone Number enabled.
+- Change the Supervisor Live search guidance for those agents so it no longer suggests searching by customer number.
+
 ## Supervisor Live View team permission - 2026-12-01
 
 - Add a selectable View Supervisor Live permission so designated supervisor teams can access the live monitoring page while regular agents remain restricted.
