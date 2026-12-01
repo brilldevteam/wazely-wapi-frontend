@@ -49,8 +49,8 @@ export const MENUITEMS: MenuItem[] = [
     path: ROUTES.SupervisorLiveView,
     section: "overview_sidebar_title",
     order: 5,
-    permission: "manage.conversations",
-    roles: ["user", "admin", "super_admin"],
+    permission: "view.supervisor_live",
+    roles: ["agent", "user", "admin", "super_admin"],
     featureKey: "analytics",
   },
   // 2. SETUP & INTEGRATION

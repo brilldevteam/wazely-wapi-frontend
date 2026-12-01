@@ -1,5 +1,9 @@
 # Changelog
 
+## Supervisor Live View team permission - 2026-12-01
+
+- Add a selectable View Supervisor Live permission so designated supervisor teams can access the live monitoring page while regular agents remain restricted.
+
 ## Report polish - 2026-11-30
 
 - Show agents a clear Access Denied screen when they open a supervisor report link, instead of silently returning them to the dashboard.
