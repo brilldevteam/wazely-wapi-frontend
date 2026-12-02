@@ -186,8 +186,8 @@ const ChatSidebarItem: React.FC<ChatSidebarItemProps> = ({
                   selectedChatId === contact.id ? { color: finalColor } : {}
                 }
               >
-                {isAgent && user?.is_phoneno_hide
-                  ? "Customer"
+                {isAgent && (user?.is_phoneno_hide || !contact.number)
+                  ? (contact.name || "Customer")
                   : maskSensitiveData(contact.number, "phone", is_demo_mode)}
               </h3>
               {contact.chat_status === "resolved" && (

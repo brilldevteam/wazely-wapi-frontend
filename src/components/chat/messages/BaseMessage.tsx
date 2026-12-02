@@ -75,7 +75,7 @@ const BaseMessage: React.FC<BaseMessageProps> = ({ message, children, isWindowEx
           {!isOutgoing && showSenderName && (
             <div className="flex items-center gap-2 mb-2">
               <span className="text-[13px] font-semibold" style={{ color: userSettingData?.theme_color == "null" ? "var(--primary)" : "var(--chat-theme-color)" }}>
-                {isAgent && user?.is_phoneno_hide ? "Customer" : maskSensitiveData(message.sender.name, "phone", is_demo_mode)}
+                {isAgent && user?.is_phoneno_hide ? (message.sender.name || "Customer") : maskSensitiveData(message.sender.name, "phone", is_demo_mode)}
               </span>
             </div>
           )}

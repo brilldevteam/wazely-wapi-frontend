@@ -1,5 +1,11 @@
 # Changelog
 
+## Shared inbox customer privacy - 2026-12-02
+
+- Use stable server-provided customer aliases throughout the shared inbox when Hide Phone Number is enabled.
+- Match live conversation updates by internal contact ID instead of customer phone number so masked chats continue updating correctly.
+- Refresh Supervisor Live whenever the page is reopened so newly enabled privacy settings cannot leave old customer details visible.
+
 ## Supervisor Live View privacy fix - 2026-12-01
 
 - Match the shared inbox privacy setting in Supervisor Live View by hiding customer names and phone numbers from permitted agents who have Hide Phone Number enabled.

@@ -275,8 +275,6 @@ export const useSocketHandler = () => {
 
       const activeQueries = Object.values(queriesRef.current || {});
       
-      let chatFoundInAnyQuery = false;
-
       activeQueries.forEach((query: any) => {
         if (query?.endpointName === "getRecentChats" && query?.status === "fulfilled") {
           const originalArgs = query.originalArgs;
@@ -293,21 +291,14 @@ export const useSocketHandler = () => {
                 return;
               }
 
-              const targetIdentifier = newMessage.direction === "inbound" ? String(newMessage.sender.id) : String(newMessage.recipient.id);
               const msgContactId = String(newMessage.contact_id);
               const chatIndex = draft.data.findIndex((c) => 
-                String(c.contact.id) === targetIdentifier || 
-                String(c.contact.number) === targetIdentifier || 
-                (msgContactId && msgContactId !== "undefined" && String(c.contact.id) === msgContactId)
+                msgContactId && msgContactId !== "undefined" && String(c.contact.id) === msgContactId
               );
 
               if (chatIndex !== -1) {
-                chatFoundInAnyQuery = true;
                 const chat = draft.data[chatIndex];
-                const isViewing = selectedChat && (
-                  String(selectedChat.contact.id) === String(chat.contact.id) || 
-                  String(selectedChat.contact.number) === String(chat.contact.number)
-                );
+                const isViewing = selectedChat && String(selectedChat.contact.id) === String(chat.contact.id);
 
                 if (chat.lastMessage.id === newMessage.id) {
                   return;
@@ -389,10 +380,9 @@ export const useSocketHandler = () => {
               dispatch(
                 chatApi.util.updateQueryData("getRecentChats", originalArgs, (draft) => {
                   if (!draft || !draft.data) return;
-                  const contactIdStr = String(updatedMessage.sender.id);
                   const msgContactId = String(updatedMessage.contact_id);
                   const chat = draft.data.find(
-                    (c) => String(c.contact.id) === contactIdStr || String(c.contact.number) === contactIdStr || (msgContactId && msgContactId !== "undefined" && String(c.contact.id) === msgContactId)
+                    (c) => msgContactId && msgContactId !== "undefined" && String(c.contact.id) === msgContactId
                   );
                   if (chat) {
                     chat.lastMessage.unreadCount = "0";
@@ -460,8 +450,8 @@ export const useSocketHandler = () => {
   const isChatForMe = useCallback(
     (msg: ChatMessage) => {
       if (!isAgent) return true;
-      const ids = [msg.contact_id, msg.sender?.id, msg.recipient?.id].filter(Boolean).map(String);
-      return (recentChatsRef.current || []).some((c: any) => ids.includes(String(c.contact?.id)) || ids.includes(String(c.contact?.number)));
+      const contactId = msg.contact_id ? String(msg.contact_id) : null;
+      return Boolean(contactId) && (recentChatsRef.current || []).some((c: any) => contactId === String(c.contact?.id));
     },
     [isAgent]
   );
@@ -485,7 +475,7 @@ export const useSocketHandler = () => {
         scheduleBotReplyFetch();
 
         const isChatPage = pathname === ROUTES.WAChat;
-        const isCurrentChat = selectedChat && (String(selectedChat.contact.id) === String(newMessage.sender.id) || String(selectedChat.contact.number) === String(newMessage.sender.id) || (newMessage.contact_id && String(selectedChat.contact.id) === String(newMessage.contact_id)));
+        const isCurrentChat = selectedChat && newMessage.contact_id && String(selectedChat.contact.id) === String(newMessage.contact_id);
 
         if (isChatPage && isCurrentChat && document.hasFocus()) {
           markMessageAsRead({ messageId: newMessage.id });
@@ -512,12 +502,12 @@ export const useSocketHandler = () => {
 
           sendNotification(`New message from ${newMessage.sender.name}`, {
             body: msgPreview,
-            tag: `chat-${newMessage.sender.id}`,
+            tag: `chat-${newMessage.contact_id || newMessage.id}`,
             renotify: true,
             onClick: () => {
               window.focus();
 
-              const cachedChat = recentChatsRef.current?.find((c: any) => String(c.contact.id) === String(newMessage.sender.id) || String(c.contact.number) === String(newMessage.sender.id));
+              const cachedChat = recentChatsRef.current?.find((c: any) => newMessage.contact_id && String(c.contact.id) === String(newMessage.contact_id));
 
               router.push(ROUTES.WAChat);
 
@@ -527,8 +517,8 @@ export const useSocketHandler = () => {
                 dispatch(
                   selectChat({
                     contact: {
-                      id: newMessage.sender.id,
-                      number: newMessage.sender.id,
+                      id: newMessage.contact_id,
+                      number: null,
                       name: newMessage.sender.name,
                       avatar: newMessage.sender.avatar,
                       labels: [],

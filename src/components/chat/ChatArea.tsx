@@ -60,12 +60,11 @@ const ChatArea: React.FC<ChatAreaProps> = ({ contactId, phoneNumberId, contactNa
   const currentContactId = contactId || selectedChat?.contact.id;
   const currentPhoneNumberId = phoneNumberId || selectedPhoneNumberId;
   const currentContactName = contactName || selectedChat?.contact.name;
-  const currentContactNumber = contactNumber || selectedChat?.contact.number;
   const currentContactAvatar = contactAvatar || selectedChat?.contact.avatar;
   const currentContactPhoneNumber = contactNumber || selectedChat?.contact.phone_number || selectedChat?.contact.number;
   const hasName = !!currentContactName && currentContactName !== currentContactPhoneNumber;
   const displayName = isAgent && user?.is_phoneno_hide
-    ? "Customer"
+    ? (currentContactName || "Customer")
     : (hasName ? currentContactName : maskSensitiveData(currentContactPhoneNumber, "phone", is_demo_mode));
 
   const displaySubName = !isAgent || !user?.is_phoneno_hide
