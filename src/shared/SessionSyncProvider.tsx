@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { ROUTES, isGuestPath } from "../constants";
 import { useGetProfileQuery } from "../redux/api/authApi";
+import { baseApi } from "../redux/api/baseApi";
 import { getUrlWithBasePath } from "../utils";
 import { isLoggingOut, performLogout } from "../utils/logout";
 
@@ -15,6 +16,7 @@ const SessionSyncProvider = ({ children }: { children: React.ReactNode }) => {
   const { data: session, status } = useSession();
   const pathname = usePathname();
   const dispatch = useAppDispatch();
+  const privacyStateRef = useRef<{ userId: string; hidePhone: boolean } | null>(null);
 
   const { data: profileData } = useGetProfileQuery(undefined, {
     skip: status !== "authenticated",
@@ -80,6 +82,23 @@ const SessionSyncProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     if (profileData?.user) {
+      const nextPrivacyState = {
+        userId: profileData.user.id,
+        hidePhone: Boolean(profileData.user.is_phoneno_hide),
+      };
+      const previousPrivacyState = privacyStateRef.current;
+
+      if (
+        previousPrivacyState?.userId === nextPrivacyState.userId &&
+        previousPrivacyState.hidePhone !== nextPrivacyState.hidePhone
+      ) {
+        // Customer identity may already exist in several RTK Query entries.
+        // Reset the shared API cache so active chat/contact/report queries refetch
+        // immediately under the newly effective server-side privacy policy.
+        dispatch(baseApi.util.resetApiState());
+      }
+
+      privacyStateRef.current = nextPrivacyState;
       dispatch(updateUser(profileData.user));
     }
   }, [profileData, dispatch]);

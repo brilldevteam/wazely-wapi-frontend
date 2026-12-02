@@ -1,5 +1,9 @@
 # Changelog
 
+## Shared inbox customer privacy fixes - 2026-12-02
+
+- Clear and refetch cached chats, messages, contact profiles, contacts and Supervisor Live data whenever an agent's Hide Phone Number setting changes, preventing previously visible customer details from remaining in the browser.
+
 ## Shared inbox customer privacy - 2026-12-02
 
 - Use stable server-provided customer aliases throughout the shared inbox when Hide Phone Number is enabled.
