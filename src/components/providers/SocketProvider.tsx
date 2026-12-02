@@ -5,11 +5,15 @@ import { SocketProviderProps } from "@/src/types/components";
 import { useSocketHandler } from "@/src/utils/hooks/useSocketHandler";
 import { useSession } from "next-auth/react";
 import { useEffect } from "react";
+import { useAppDispatch } from "@/src/redux/hooks";
+import { updateUser } from "@/src/redux/reducers/authSlice";
+import { baseApi } from "@/src/redux/api/baseApi";
 
 const SocketProvider = ({ children }: SocketProviderProps) => {
   const { data: session, status } = useSession();
   const isAuthenticated = status === "authenticated";
   const userId = session?.user?.id;
+  const dispatch = useAppDispatch();
 
   useSocketHandler();
 
@@ -34,9 +38,15 @@ const SocketProvider = ({ children }: SocketProviderProps) => {
         console.log("Socket disconnected:", reason);
       };
 
+      const handlePrivacyChanged = ({ is_phoneno_hide }: { is_phoneno_hide: boolean }) => {
+        dispatch(updateUser({ is_phoneno_hide }));
+        dispatch(baseApi.util.resetApiState());
+      };
+
       socket.on("connect", handleConnect);
       socket.on("connect_error", handleConnectError);
       socket.on("disconnect", handleDisconnect);
+      socket.on("customer-privacy:changed", handlePrivacyChanged);
 
       if (socket.connected) {
         socket.emit(SOCKET.Emitters.Join_Room, userId);
@@ -46,13 +56,14 @@ const SocketProvider = ({ children }: SocketProviderProps) => {
         socket.off("connect", handleConnect);
         socket.off("connect_error", handleConnectError);
         socket.off("disconnect", handleDisconnect);
+        socket.off("customer-privacy:changed", handlePrivacyChanged);
       };
     } else {
       if (socket.connected) {
         socket.disconnect();
       }
     }
-  }, [isAuthenticated, userId]);
+  }, [dispatch, isAuthenticated, userId]);
 
   return <>{children}</>;
 };

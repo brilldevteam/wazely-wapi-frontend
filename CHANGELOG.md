@@ -1,5 +1,9 @@
 # Changelog
 
+## Live customer privacy - 2026-12-02
+
+- Refresh the open CRM immediately when an agent's Hide Phone Number setting changes so cached customer details are removed without requiring logout or a page reload.
+
 ## Shared inbox customer privacy fixes - 2026-12-02
 
 - Clear and refetch cached chats, messages, contact profiles, contacts and Supervisor Live data whenever an agent's Hide Phone Number setting changes, preventing previously visible customer details from remaining in the browser.
